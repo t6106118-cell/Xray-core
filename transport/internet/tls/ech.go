@@ -201,7 +201,6 @@ func dnsQuery(server string, domain string, sockopt *internet.SocketConfig) ([]b
 		newTransport := func() *http2.Transport {
 			return &http2.Transport{
 				IdleConnTimeout: net.ConnIdleTimeout,
-				ReadIdleTimeout: net.ChromeH2KeepAlivePeriod,
 				DialTLSContext: func(ctx context.Context, network, addr string, cfg *tls.Config) (net.Conn, error) {
 					host, _, err := net.SplitHostPort(addr)
 					if err != nil {

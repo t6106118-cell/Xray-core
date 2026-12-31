@@ -114,7 +114,6 @@ func NewDoHNameServer(url *url.URL, dispatcher routing.Dispatcher, h2c bool, dis
 		Transport: &http2.Transport{
 			Browser:         http2.Chromium,
 			IdleConnTimeout: net.ConnIdleTimeout,
-			ReadIdleTimeout: net.ChromeH2KeepAlivePeriod,
 			DialTLSContext:  s.dialContext,
 		},
 	}
@@ -255,7 +254,7 @@ func (s *DoHNameServer) dohHTTPSContext(ctx context.Context, b []byte) ([]byte, 
 		req.Header.Set("User-Agent", "")
 		transport := &http2.Transport{
 			IdleConnTimeout: net.ConnIdleTimeout,
-			ReadIdleTimeout: net.ChromeH2KeepAlivePeriod,
+			ReadIdleTimeout: 45 * time.Second,
 			DialTLSContext:  s.dialContext,
 		}
 		defer transport.CloseIdleConnections()
